@@ -32,6 +32,8 @@ header {
   display: flex; align-items: center; justify-content: space-between;
   padding: 8px 12px 2px;
 }
+.header-side { display: flex; gap: 6px; width: 78px; }
+.header-side.right { justify-content: flex-end; }
 .title-wrap { text-align: center; }
 h1 { margin: 0; font-size: 26px; letter-spacing: 4px; font-weight: 800; }
 .subtitle { font-size: 12px; color: var(--muted); margin-top: 1px; min-height: 15px; }

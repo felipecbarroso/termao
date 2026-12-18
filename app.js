@@ -231,6 +231,7 @@ function render() {
   main.appendChild(wrap);
   renderKeyboard();
   renderSubtitle();
+  $('#btn-giveup').classList.toggle('hidden', game.over);
 }
 
 function renderSubtitle() {
@@ -348,6 +349,19 @@ function submit() {
       setTimeout(showEnd, game.won ? 900 : 300);
     }
   }, delay);
+}
+
+// ===== Desistir =====
+function giveUp() {
+  if (!game || game.over || busy) return;
+  const what = game.answers.length > 1 ? 'as palavras' : 'a palavra';
+  if (!window.confirm(`Desistir e ver ${what}? A partida conta como derrota.`)) return;
+  game.over = true;
+  game.won = false;
+  recordStats();
+  save();
+  render();
+  showEnd();
 }
 
 // ===== Estatísticas =====
@@ -538,6 +552,7 @@ $('#btn-new').onclick = () => {
 function confirmSwap() { return window.confirm('Abandonar a partida atual e começar outra?'); }
 $('#btn-help').onclick = showHelp;
 $('#btn-stats').onclick = showStats;
+$('#btn-giveup').onclick = giveUp;
 $('#modal-close').onclick = closeModal;
 $('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal(); });
 
