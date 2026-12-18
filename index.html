@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1c1828">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Termão">
+<title>Termão</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button class="icon-btn" id="btn-help" aria-label="Como jogar">?</button>
+  <div class="title-wrap">
+    <h1>TERMÃO</h1>
+    <div class="subtitle" id="subtitle"></div>
+  </div>
+  <button class="icon-btn" id="btn-stats" aria-label="Estatísticas">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M4 20V10h3v10H4zm6.5 0V4h3v16h-3zM17 20v-7h3v7h-3z"/></svg>
+  </button>
+</header>
+
+<nav class="bar">
+  <div class="seg" id="seg-kind">
+    <button data-kind="diario" class="on">Diário</button>
+    <button data-kind="livre">Livre</button>
+  </div>
+  <div class="seg" id="seg-mode">
+    <button data-mode="solo" class="on">Solo</button>
+    <button data-mode="duplo">Duplo</button>
+    <button data-mode="quarteto">Quarteto</button>
+  </div>
+</nav>
+
+<div class="free-opts hidden" id="free-opts">
+  <span>Letras:</span>
+  <div class="seg small" id="seg-size">
+    <button data-size="0" class="on">Sortear</button>
+    <button data-size="6">6</button>
+    <button data-size="7">7</button>
+    <button data-size="8">8</button>
+  </div>
+  <button class="new-btn" id="btn-new">Nova partida</button>
+</div>
+
+<main id="boards"></main>
+
+<div id="keyboard"></div>
+
+<div id="toast"></div>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-card">
+    <button class="close" id="modal-close" aria-label="Fechar">×</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
